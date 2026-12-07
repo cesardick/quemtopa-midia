@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quem Topa .es — Agenda de Aventura no Espírito Santo</title>
+  <meta name="description" content="Agenda atualizada de trilha, rapel, remo, lancha e expedições no Espírito Santo. Você topa. Os grupos levam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde: #12301F;
+      --verde-2: #1B422C;
+      --laranja: #FF5B1F;
+      --creme: #F6EFDF;
+      --creme-2: #ECE3CF;
+      --amarelo: #FFC629;
+      --grafite: #1E1E1C;
+      --muted: #54534D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--creme);
+      color: var(--grafite);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--verde);
+      color: var(--creme);
+      padding: 28px 20px 26px;
+      border-bottom: 6px solid var(--laranja);
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--creme);
+    }
+    .logo-mark {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--verde-2);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .pill-es {
+      background: var(--amarelo);
+      color: var(--verde);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .store-badge {
+      background: rgba(246,239,223,0.12);
+      border: 1px solid rgba(246,239,223,0.25);
+      color: var(--creme);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .hero-copy {
+      margin-top: 18px;
+    }
+    .hero-copy h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      line-height: 1.06;
+    }
+    .hero-copy h1 span { color: var(--laranja); }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 0.96rem;
+      color: rgba(246,239,223,0.86);
+      max-width: 580px;
+    }
+    .meta-strip {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .meta-pill {
+      background: var(--amarelo);
+      color: var(--verde);
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .meta-updated { color: rgba(246,239,223,0.75); }
+
+    /* Sticky filter bar */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246,239,223,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(18,48,31,0.12);
+      padding: 12px 20px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--verde);
+      background: transparent;
+      color: var(--verde);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--verde);
+      color: var(--creme);
+    }
+    .chip.beginner {
+      border-color: #D49E00;
+      background: rgba(255,198,41,0.22);
+      color: var(--verde);
+    }
+    .chip.beginner.active {
+      background: var(--amarelo);
+      border-color: var(--amarelo);
+      color: var(--verde);
+    }
+    .search-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(18,48,31,0.2);
+      background: #FFFDF8;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--grafite);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--laranja); }
+
+    main { padding: 20px 20px 48px; }
+    .period-block { margin-bottom: 30px; }
+    .period-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.15rem;
+      color: var(--verde);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(18,48,31,0.12);
+      padding-bottom: 6px;
+    }
+    .period-count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--creme-2);
+      color: var(--verde);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #FFFDF8;
+      border: 1.5px solid rgba(18,48,31,0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(18,48,31,0.05);
+    }
+    .card-top {
+      padding: 16px 16px 14px;
+      flex: 1;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .date-box {
+      background: var(--amarelo);
+      color: var(--verde);
+      border-radius: 12px;
+      padding: 6px 11px;
+      text-align: center;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+    .date-dow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; }
+    .date-day { font-family: 'Archivo Black', sans-serif; font-size: 1.35rem; line-height: 1.05; }
+    .date-mon { font-size: 0.66rem; font-weight: 700; opacity: 0.85; }
+    .tag-pill {
+      background: var(--verde);
+      color: var(--creme);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: lowercase;
+    }
+    .place {
+      margin-top: 12px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.15;
+      color: var(--grafite);
+    }
+    .where {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .details {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+    }
+    .row { display: flex; align-items: baseline; gap: 8px; }
+    .lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      width: 54px;
+      flex-shrink: 0;
+    }
+    .dots { display: inline-flex; gap: 4px; margin-right: 6px; vertical-align: middle; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      border: 1.5px solid var(--laranja);
+      display: inline-block;
+    }
+    .dot.on { background: var(--laranja); }
+    .ini-badge {
+      background: var(--amarelo);
+      color: var(--verde);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .price-pill {
+      background: var(--amarelo);
+      color: var(--verde);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+      display: inline-block;
+    }
+    .card-foot {
+      background: var(--laranja);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .org-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .org-btn {
+      color: var(--verde);
+      text-decoration: none;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.95rem;
+    }
+    .org-btn:hover { text-decoration: underline; }
+    .cta-arrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--verde);
+      text-decoration: none;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--creme-2);
+      border-radius: 16px;
+      color: var(--verde);
+    }
+
+    /* Organizer & Future Store Banner */
+    .bottom-cards {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .cta-card {
+      background: var(--verde);
+      color: var(--creme);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .cta-card.store {
+      background: var(--creme-2);
+      color: var(--verde);
+      border: 1.5px dashed rgba(18,48,31,0.3);
+    }
+    .cta-card h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .cta-card p { font-size: 0.88rem; opacity: 0.9; margin-bottom: 14px; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--amarelo);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 20px 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--verde); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="brand" href="https://www.instagram.com/quemtopa.es/" target="_blank" rel="noopener">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="24" height="30" viewBox="0 0 24 30" fill="none">
+              <path d="M5 10C5 5.8 8.2 3 12.2 3C16.4 3 19.5 5.7 19.5 9.6C19.5 13 17.3 14.9 14.3 16.4C12.7 17.2 12 18.1 12 19.8" stroke="#F6EFDF" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="12" cy="26" r="3" fill="#FF5B1F"/>
+            </svg>
+          </div>
+          <span class="brand-name">quem topa <span class="pill-es">.es</span></span>
+        </a>
+        <span class="store-badge">Loja · em breve</span>
+      </div>
+      <div class="hero-copy">
+        <h1>agenda viva de <span>aventura</span> no ES.</h1>
+        <p class="hero-sub">Trilha, rapel, remo, lancha e expedições dos grupos locais da Grande Vitória e montanhas capixabas — sempre atualizada num lugar só.</p>
+        <div class="meta-strip">
+          <span class="meta-pill" id="total-pill"></span>
+          <span class="meta-updated">Atualizada em 07/12/2026 às 20:45 · agenda nova toda segunda</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="wrap">
+      <div class="filters" id="mod-filters">
+        <button class="chip active" data-mod="todos">Todos</button>
+        <button class="chip" data-mod="trilha">Trilha</button>
+        <button class="chip" data-mod="rapel">Rapel</button>
+        <button class="chip" data-mod="agua">Água e Mar</button>
+        <button class="chip" data-mod="expedicoes">Expedições</button>
+        <button class="chip beginner" id="btn-beginner">Só iniciantes</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="search" type="search" placeholder="Buscar por lugar, cidade ou @grupo (ex: Mestre Álvaro, Penedo, Vitória)..." />
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div id="agenda-root"></div>
+
+    <div class="bottom-cards">
+      <div class="cta-card">
+        <h3>Organiza rolê no ES?</h3>
+        <p>Manda sua agenda na DM do @quemtopa.es pra entrar gratuitamente no site, nos destaques e nos carrosséis de segunda.</p>
+        <a class="btn-primary" href="https://www.instagram.com/quemtopa.es/" target="_blank" rel="noopener">Mandar agenda no Instagram →</a>
+      </div>
+      <div class="cta-card store">
+        <h3>Loja Quem Topa (em breve)</h3>
+        <p>Estamos preparando equipamentos e acessórios pensados pra quem faz trilha, rapel e rolê no mar no Espírito Santo.</p>
+        <a class="btn-primary" href="https://www.instagram.com/quemtopa.es/" target="_blank" rel="noopener">Acompanhar novidades no perfil →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Datas e valores podem mudar — confirme sempre direto com o grupo organizador. A inscrição é sempre no perfil de quem organiza.</p>
+    <p style="margin-top:8px;">Você topa. Os grupos levam. · <a href="https://www.instagram.com/quemtopa.es/" target="_blank" rel="noopener">@quemtopa.es</a></p>
+  </footer>
+
+  <script>
+    const EVENTS = [{"date": "2026-12-08", "dow": "TODO", "day": "DIA", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "remo", "place": "Caiaque ou stand up no nascer do sol", "where": "Curva da Jurema, Vitória", "level": 1, "level_txt": "Iniciante · guiado, com equipamento", "saida": "nascer do sol · reserva no site", "valor": "R$40 seg a sex · R$80 fim de semana", "groups": ["@radicaloficialbr"]}, {"date": "2026-12-08", "dow": "SEG", "day": "SEX", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "canoa", "place": "Canoa havaiana na Guarderia", "where": "Praia da Guarderia, Vitória · também sáb e dom", "level": 1, "level_txt": "Iniciante · fotos e equipamento inclusos", "saida": "4h (seg a sex)", "valor": "reserva em jubartevaa.com.br", "groups": ["@jubarte_vaa"]}, {"date": "2026-12-08", "dow": "TODO", "day": "DIA", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "remo", "place": "Remada no amanhecer", "where": "Vitória e Vila Velha · caiaque ou stand up", "level": 1, "level_txt": "Iniciante", "saida": "seg a sex, 4h em Vitória", "valor": "a partir de R$50", "groups": ["@almar.027"]}, {"date": "2026-12-08", "dow": "TER", "day": "08", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel noturno na Ilha do Boi", "where": "Vitória · rapel leve, pode levar criança", "level": 1, "level_txt": "Iniciante", "saida": "19h · reserva no site", "valor": "R$30 com equipamento e fotos", "groups": ["@radicaloficialbr"]}, {"date": "2026-12-10", "dow": "QUI", "day": "10", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "lancha", "place": "Lancha: MaravILHAS de Vila Velha", "where": "Ilhas Itatiaia e Ilha da Xuxa · também sex 11", "level": 1, "level_txt": "Iniciante · paradas para banho", "saida": "reserva em capitaogrilo.com", "valor": "R$159", "groups": ["@capitaogriloes"]}, {"date": "2026-12-10", "dow": "QUI", "day": "10", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "remo", "place": "Noite das Meninas: remada noturna", "where": "Vitória · caiaque ou stand up, ~2 h", "level": 1, "level_txt": "Iniciante", "saida": "chegada 19h, remada 19h20", "valor": "a partir de R$99,90", "groups": ["@radicaloficialbr"]}, {"date": "2026-12-11", "dow": "SEX", "day": "11", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel noturno na Ilha do Boi", "where": "Vitória · rapel noturno", "level": 1, "level_txt": "Iniciante", "saida": "19h30", "valor": "R$50 · promo R$35", "groups": ["@jmtour54"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "lancha", "place": "Lancha: Asas do Manguezal", "where": "Vitória", "level": 1, "level_txt": "Iniciante · passeio de lancha", "saida": "reserva em capitaogrilo.com", "valor": "R$169", "groups": ["@capitaogriloes"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "lancha", "place": "Lancha: MaravILHAS de Vila Velha", "where": "Ilhas Itatiaia e Ilha da Xuxa", "level": 1, "level_txt": "Iniciante · paradas para banho", "saida": "reserva em capitaogrilo.com", "valor": "R$159", "groups": ["@capitaogriloes"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel no Penedo", "where": "Vila Velha · travessia de barco inclusa", "level": 1, "level_txt": "Iniciante · não precisa de experiência", "saida": "7h30, ao lado do Bistrô Saldanha", "valor": "R$170 com barco", "groups": ["@rapeleiroscapixabas"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "trilha", "tag": "trilha", "place": "Mestrão: Mestre Álvaro à noite", "where": "Serra · subida noturna", "level": 3, "level_txt": "Puxado", "saida": "23h", "valor": "R$50", "groups": ["@trilhax"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "trilha", "tag": "trilha", "place": "Pedra dos Ventos + Cachoeira do Aloísio", "where": "Domingos Martins · 10 km ida e volta", "level": 2, "level_txt": "Moderado", "saida": "6h, de Vila Velha, Vitória e Serra", "valor": "R$150", "groups": ["@perdidos_na_trilha2025"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "trilha", "tag": "trilha", "place": "Pirâmide", "where": "", "level": 0, "level_txt": "consulte o grupo", "saida": "6h", "valor": "R$50", "groups": ["@trilhax"]}, {"date": "2026-12-12", "dow": "SÁB", "day": "12", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "trilha", "tag": "trilha", "place": "Trilha do Mestre Álvaro", "where": "Serra · guia credenciado e seguro", "level": 0, "level_txt": "consulte o grupo", "saida": "horário com o grupo", "valor": "R$60", "groups": ["@lobos_borala"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "lancha", "place": "Lancha: Volta à Ilha de Vitória", "where": "Vitória", "level": 1, "level_txt": "Iniciante · passeio de lancha", "saida": "reserva em capitaogrilo.com", "valor": "R$190", "groups": ["@capitaogriloes"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "agua", "tag": "passeio", "place": "Visitação às Ilhas Itatiaia", "where": "Vila Velha", "level": 0, "level_txt": "consulte o grupo", "saida": "6h", "valor": "R$50", "groups": ["@trilhax"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "pêndulo", "place": "Pêndulo e rapel no Pontilhão de Viana", "where": "Viana · saída em comboio às 8h", "level": 1, "level_txt": "Iniciante · fácil, segundo o grupo", "saida": "7h no Posto Canaã", "valor": "a partir de R$99", "groups": ["@radicaloficialbr"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel na Cachoeira do Palito", "where": "Santa Leopoldina", "level": 0, "level_txt": "consulte o grupo", "saida": "horário com o grupo", "valor": "R$155 · R$250 com transporte", "groups": ["@espirito.vertical"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel na Pedra dos Dois Olhos", "where": "Fradinhos, Vitória", "level": 1, "level_txt": "Iniciante · não precisa de experiência", "saida": "7h30, ao lado do Posto BR de Fradinhos", "valor": "R$150 sem transporte", "groups": ["@rapeleiroscapixabas"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel na Pedra dos Dois Olhos", "where": "Vitória · trilha, equipamento e seguro", "level": 0, "level_txt": "consulte o grupo", "saida": "horário com o grupo", "valor": "R$150 com fotos", "groups": ["@lobos_borala"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "rapel", "tag": "rapel", "place": "Rapel na Pedra dos Ventos", "where": "Domingos Martins", "level": 0, "level_txt": "consulte o grupo", "saida": "7h · com café da manhã", "valor": "R$150 com seguro e fotos", "groups": ["@rapel.radical.gj"]}, {"date": "2026-12-13", "dow": "DOM", "day": "13", "month_short": "DEZ", "period": "Esta semana · 08 a 13/12", "modality": "trilha", "tag": "trilha", "place": "Parque Estadual do Forno Grande", "where": "Castelo · com transporte e guia", "level": 0, "level_txt": "consulte o grupo", "saida": "com transporte (horário com o grupo)", "valor": "R$180 com transporte e guia", "groups": ["@vamopratrilha"]}, {"date": "2026-12-18", "dow": "SEX", "day": "18", "month_short": "DEZ", "period": "Próximo fim de semana · 18 a 20/12", "modality": "agua", "tag": "remo", "place": "Remada dos Solteiros", "where": "Vitória / Vila Velha", "level": 1, "level_txt": "Iniciante", "saida": "18h30", "valor": "a partir de R$50", "groups": ["@almar.027"]}, {"date": "2026-12-19", "dow": "SÁB", "day": "19", "month_short": "DEZ", "period": "Próximo fim de semana · 18 a 20/12", "modality": "agua", "tag": "lancha", "place": "Lancha: Encantos de Vitória", "where": "Baía de Vitória", "level": 1, "level_txt": "Iniciante · passeio de lancha", "saida": "reserva em capitaogrilo.com", "valor": "R$169", "groups": ["@capitaogriloes"]}, {"date": "2026-12-20", "dow": "DOM", "day": "20", "month_short": "DEZ", "period": "Próximo fim de semana · 18 a 20/12", "modality": "agua", "tag": "lancha", "place": "Lancha: Mar de Diversão", "where": "Vitória / Vila Velha", "level": 1, "level_txt": "Iniciante · passeio de lancha", "saida": "8h · reserva em capitaogrilo.com", "valor": "R$169", "groups": ["@capitaogriloes"]}, {"date": "2026-12-20", "dow": "DOM", "day": "20", "month_short": "DEZ", "period": "Próximo fim de semana · 18 a 20/12", "modality": "agua", "tag": "lancha", "place": "Lancha: Volta à Ilha de Vitória", "where": "Vitória", "level": 1, "level_txt": "Iniciante · passeio de lancha", "saida": "reserva em capitaogrilo.com", "valor": "R$190", "groups": ["@capitaogriloes"]}, {"date": "2026-12-20", "dow": "DOM", "day": "20", "month_short": "DEZ", "period": "Próximo fim de semana · 18 a 20/12", "modality": "agua", "tag": "rafting", "place": "Rafting no Rio Jucu", "where": "Espírito Santo · aventura na água", "level": 2, "level_txt": "Moderado", "saida": "embarque às 6h", "valor": "R$255", "groups": ["@vamopratrilha"]}];
+    let currentMod = 'todos';
+    let onlyBeginner = false;
+    let query = '';
+
+    const root = document.getElementById('agenda-root');
+    const totalPill = document.getElementById('total-pill');
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function levelHtml(ev) {
+      if (!ev.level) {
+        return `<span style="color:var(--muted)">${esc(ev.level_txt || 'consulte o grupo')}</span>`;
+      }
+      let dots = '<span class="dots">';
+      for (let i = 1; i <= 3; i++) dots += `<span class="dot ${i <= ev.level ? 'on' : ''}"></span>`;
+      dots += '</span>';
+      const txt = ev.level === 1 && !String(ev.level_txt).toLowerCase().startsWith('consult')
+        ? `<span class="ini-badge">${esc(ev.level_txt)}</span>`
+        : esc(ev.level_txt);
+      return dots + txt;
+    }
+
+    function cardHtml(ev) {
+      const firstHandle = ev.groups[0].replace(/^@/, '');
+      const orgs = ev.groups.map(g => {
+        const h = g.replace(/^@/, '');
+        return `<a class="org-btn" href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">${esc(g)}</a>`;
+      }).join(' <span style="color:var(--verde);font-weight:700">+</span> ');
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-head">
+              <div class="date-box">
+                <div class="date-dow">${esc(ev.dow)}</div>
+                <div class="date-day">${esc(ev.day)}</div>
+                <div class="date-mon">${esc(ev.month_short)}</div>
+              </div>
+              <span class="tag-pill">${esc(ev.tag)}</span>
+            </div>
+            <h2 class="place">${esc(ev.place)}</h2>
+            ${ev.where ? `<p class="where">${esc(ev.where)}</p>` : ''}
+            <div class="details">
+              <div class="row"><span class="lbl">NÍVEL</span><div>${levelHtml(ev)}</div></div>
+              <div class="row"><span class="lbl">SAÍDA</span><div>${esc(ev.saida)}</div></div>
+              <div class="row"><span class="lbl">VALOR</span><div><span class="price-pill">${esc(ev.valor)}</span></div></div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <div class="org-links">${orgs}</div>
+            <a class="cta-arrow" href="https://www.instagram.com/${encodeURIComponent(firstHandle)}/" target="_blank" rel="noopener">inscrição →</a>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = EVENTS.filter(ev => {
+        if (currentMod !== 'todos' && ev.modality !== currentMod) return false;
+        if (onlyBeginner && ev.level !== 1) return false;
+        if (q) {
+          const hay = `${ev.place} ${ev.where} ${ev.tag} ${ev.groups.join(' ')} ${ev.period}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      totalPill.textContent = `${filtered.length} ${filtered.length === 1 ? 'rolê aberto' : 'rolês abertos'}`;
+
+      if (!filtered.length) {
+        root.innerHTML = `<div class="empty"><strong>Nenhum rolê encontrado com esse filtro.</strong><br/>Tente limpar a busca ou ver todas as modalidades — e acompanhe novidades no @quemtopa.es!</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const ev of filtered) {
+        if (!groups.has(ev.period)) groups.set(ev.period, []);
+        groups.get(ev.period).push(ev);
+      }
+
+      let html = '';
+      for (const [period, list] of groups.entries()) {
+        html += `
+          <section class="period-block">
+            <div class="period-title">
+              <span>${esc(period)}</span>
+              <span class="period-count">${list.length} ${list.length === 1 ? 'rolê' : 'rolês'}</span>
+            </div>
+            <div class="grid">${list.map(cardHtml).join('')}</div>
+          </section>`;
+      }
+      root.innerHTML = html;
+    }
+
+    document.querySelectorAll('#mod-filters .chip[data-mod]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mod-filters .chip[data-mod]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMod = btn.dataset.mod;
+        render();
+      });
+    });
+
+    const btnBeg = document.getElementById('btn-beginner');
+    btnBeg.addEventListener('click', () => {
+      onlyBeginner = !onlyBeginner;
+      btnBeg.classList.toggle('active', onlyBeginner);
+      render();
+    });
+
+    document.getElementById('search').addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
